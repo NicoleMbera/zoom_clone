@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Video Chat App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">📹 My Video Chat</div>
+        <div class="room-info">Room: <span id="room-id">default-room</span></div>
+    </header>
+
+    <main>
+        <div id="videos" class="video-grid">
+            <div class="video-card">
+                <video id="localVideo" autoplay muted></video>
+                <span class="participant-name">You</span>
+            </div>
+            <div class="video-card">
+                <video id="remoteVideo" autoplay></video>
+                <span class="participant-name">Participant</span>
+            </div>
+        </div>
+
+        <div id="chat" class="chat-sidebar">
+            <div id="messages" class="messages"></div>
+            <form id="form">
+                <input id="input" type="text" placeholder="Type a message..." autocomplete="off"/>
+                <button>Send</button>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <button id="mute-btn" class="control-btn">🎤</button>
+        <button id="video-btn" class="control-btn">📹</button>
+        <button id="screen-btn" class="control-btn">🖥️</button>
+        <button id="leave-btn" class="control-btn leave-btn">❌ Leave</button>
+    </footer>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
